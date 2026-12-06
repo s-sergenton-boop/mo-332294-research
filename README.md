@@ -66,3 +66,26 @@ The original stage and cover scripts are preserved. Their practical budgets can 
 - Note #1617153: bounded-order exclusion through order 14.
 
 The original existential problem remains open.
+
+## Second formalization campaign (2026-12-06)
+
+Three additional Lean files were successfully checked:
+
+- ElectricalCore.lean: eight declarations, including energy,
+  uniqueness of potential drops and coordinate-level conservation.
+- CutCore.lean: six declarations concerning cut identities
+  and small-cut exclusions.
+- GeometryBridge.lean: five declarations, including the
+  integer-to-real tiling implication and the existence of
+  a real-coordinate tiling with exactly three odd square sizes.
+
+All 29 audited theorem declarations in the repository
+have now passed local Lean verification.
+Only standard Lean axioms were reported.
+
+The full geometric reduction to planar electrical networks
+and the completeness of the computational catalogue remain
+to be formally established.
+
+Left to Solve note #1619494 reports the first verified
+theorems and the computational exclusion through order 15.

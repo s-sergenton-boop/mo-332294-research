@@ -1,0 +1,22 @@
+ElectricalCore.lean:39:0: warning: automatically included section variable(s) unused in theorem `Mo332294.Electrical.flux_sub`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ElectricalCore.lean:77:0: warning: automatically included section variable(s) unused in theorem `Mo332294.Electrical.no_parallel`:
+  [Fintype V]
+  [Fintype E]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [Fintype E] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Mo332294.Electrical.energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Electrical.flux_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Electrical.unique_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Electrical.no_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Electrical.interval_boundary_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Electrical.level_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Electrical.segment_count' depends on axioms: [propext, Quot.sound]
+'Mo332294.Electrical.small_orientation' depends on axioms: [propext, Quot.sound]

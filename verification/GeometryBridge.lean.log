@@ -1,0 +1,5 @@
+'Mo332294.Geometry.integer_to_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Geometry.three_odd_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Geometry.three_odd_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Geometry.oddSizes_count' depends on axioms: [propext, Quot.sound]
+'Mo332294.Geometry.exists_three_odd_real' depends on axioms: [propext, Classical.choice, Quot.sound]
