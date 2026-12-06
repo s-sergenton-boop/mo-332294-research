@@ -89,3 +89,20 @@ to be formally established.
 
 Left to Solve note #1619494 reports the first verified
 theorems and the computational exclusion through order 15.
+
+## Third formalization campaign (2026-12-06)
+
+GridCoverage.lean contains 47 verified theorem declarations.
+
+The main theorem, integer_network_summary, constructs a finite
+unit-conductance electrical network from an integer squared
+rectangle certificate, with explicit maximal horizontal segments,
+edge endpoints, potential drops, Kirchhoff conservation,
+pole uniqueness, pole currents and directed pole reachability.
+
+All 76 audited theorem declarations in the repository
+have passed local Lean verification with standard axioms only.
+
+Real-to-integer discretization, planarity, the determinant bound
+and full certification of the computational catalogue remain
+separate formalization objectives.
