@@ -1,0 +1,126 @@
+{
+  "graphs": {
+    "2": {
+      "unique_candidates": 0
+    },
+    "3": {
+      "unique_candidates": 0
+    },
+    "4": {
+      "unique_candidates": 0
+    },
+    "5": {
+      "unlabelled": 1,
+      "admissible": 1,
+      "rooted_label_choices": 6,
+      "degree_sorted_labelled": 1,
+      "unique_candidates": 0
+    },
+    "6": {
+      "unique_candidates": 0
+    },
+    "7": {
+      "unlabelled": 1,
+      "admissible": 1,
+      "rooted_label_choices": 8,
+      "degree_sorted_labelled": 3,
+      "unique_candidates": 0
+    },
+    "8": {
+      "unlabelled": 1,
+      "admissible": 1,
+      "rooted_label_choices": 9,
+      "degree_sorted_labelled": 1,
+      "unique_candidates": 0
+    },
+    "9": {
+      "unlabelled": 4,
+      "admissible": 3,
+      "rooted_label_choices": 30,
+      "degree_sorted_labelled": 43,
+      "minor_reject": 1,
+      "accepted_root_choices": 8,
+      "unique_candidates": 2
+    },
+    "10": {
+      "unlabelled": 5,
+      "admissible": 3,
+      "rooted_label_choices": 33,
+      "degree_sorted_labelled": 28,
+      "accepted_root_choices": 16,
+      "minor_reject": 2,
+      "unique_candidates": 6
+    },
+    "11": {
+      "unlabelled": 22,
+      "minor_reject": 8,
+      "degree_sorted_labelled": 947,
+      "admissible": 13,
+      "rooted_label_choices": 156,
+      "accepted_root_choices": 64,
+      "unique_candidates": 22
+    },
+    "12": {
+      "unlabelled": 30,
+      "admissible": 16,
+      "rooted_label_choices": 208,
+      "degree_sorted_labelled": 914,
+      "accepted_root_choices": 103,
+      "minor_reject": 14,
+      "unique_candidates": 67
+    },
+    "13": {
+      "unlabelled": 170,
+      "admissible": 79,
+      "rooted_label_choices": 1106,
+      "degree_sorted_labelled": 33237,
+      "minor_reject": 87,
+      "accepted_root_choices": 485,
+      "unique_candidates": 213
+    },
+    "14": {
+      "unlabelled": 338,
+      "minor_reject": 215,
+      "degree_sorted_labelled": 40725,
+      "admissible": 121,
+      "rooted_label_choices": 1815,
+      "accepted_root_choices": 917,
+      "unique_candidates": 753
+    }
+  },
+  "cover": {
+    "12": {
+      "catalogue": 177,
+      "M": 209,
+      "A": 18,
+      "absent_prime": 131,
+      "cap": 130,
+      "scaled": 134,
+      "missing": 113,
+      "searched": 0,
+      "nodes": 0
+    },
+    "13": {
+      "catalogue": 584,
+      "M": 386,
+      "A": 18,
+      "absent_prime": 223,
+      "cap": 222,
+      "scaled": 501,
+      "missing": 172,
+      "searched": 33,
+      "nodes": 66
+    },
+    "14": {
+      "catalogue": 1957,
+      "M": 663,
+      "A": 18,
+      "absent_prime": 541,
+      "cap": 540,
+      "scaled": 3507,
+      "missing": 309,
+      "searched": 214,
+      "nodes": 477
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{'stages': 22, 'new': 2655, 'primitive': 6738, 'M': 1166, 'A': 18, 'cap': 946, 'scaled': 13979, 'missing': 150, 'searched': 779, 'nodes': 11477}
+SUCCESS: saved-candidate closure and exact-cover check; graph completeness not rechecked.

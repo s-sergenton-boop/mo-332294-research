@@ -1,0 +1,68 @@
+# mo-332294 — bounded-order exclusions and partial results
+
+Research on Bernardo Recamán Santos's question: can the distinct squares of sides 1,...,n be partitioned into at least two nonsingleton inventories, each tiling a rectangle?
+
+- Original question: https://mathoverflow.net/questions/332294
+- Left to Solve: https://lefttosolve.com/p/mo-332294
+
+**Status (2026-12-06): the original existential problem is open in this work.** Both Lean files were successfully checked on 2026-12-06 using the qualified local Lean 4.33.1 / Mathlib environment (identifier 0df444a360ea). All ten declarations passed. The axiom audits report only propext, Classical.choice and Quot.sound. The geometric catalogue exclusions themselves are not fully Lean-certified.
+
+## Mathematical scope
+
+The approach uses classical squared-rectangle electrical networks (unit conductances). For a perfect rectangle with no spanning square, add a polar edge to the network. The augmented plane graph and its dual are simple, with minimum degree 3, 3-edge-connectivity and biconnectivity. Euler duality bounds the number of vertices to floor((k+3)/2) for k tiles, up to rotating the rectangle. Exact rational solutions give candidate inventories. Spanning squares are handled by end attachments below order 19: an interior spanning square would split off two nontrivial perfect rectangles, each of order at least 9. These reductions, and the geometric interpretation, remain mathematical arguments outside the present Lean files.
+
+The order-14 standalone program enumerates the candidates using degree-sorted adjacency matrices, degree-preserving permutation orbits, safe rejection of explicit forbidden minors, and exact rational electrical calculations. It includes a closure under end attachments and an exhaustive exact-cover check. No third-party library is required. The catalogue has 1957 primitive inventories, M=663, and the missing prime 541 gives n<=540. The 523 prefixes from 18 to 540 are all rejected (309 missing sizes, 214 exact covers).
+
+The order-15 extension uses NetworkX for planarity and saved degree-sequence stages, and treats the electrical candidates as a superset, not as individually reconstructed tilings. It has 6738 primitive candidate inventories, M=1166, and the missing prime 947 gives n<=946. The 929 prefixes from 18 to 946 are all rejected (150 missing sizes, 779 exact covers). This has less independent graph-enumeration validation than order 14. The saved-stage verifier checks metadata, arithmetic properties, closure, scaled candidates and exact cover, but **does not independently certify graph enumeration completeness**.
+
+These are computer-assisted bounded-order exclusions conditional on the mathematical reduction and correctness of the enumerations. In particular, they are not Lean-certified proofs of the geometric order-14 or order-15 exclusion, nor a solution of mo-332294. No claim of scientific novelty has been established.
+
+## Verified Lean sources
+
+- `Arithmetic.lean`: arithmetic of scaled inventories, large primes, Bertrand's postulate, the absent-prime bound, the specializations 540 and 946, and the binomial upper bound under an explicit per-inventory graph-theoretic hypothesis. The definition `CoveredByScalings` is weaker than an exact partition. The graph-to-inventory reduction and catalogue completeness are not assumed as axioms: they are explicit theorem hypotheses and are not proved here.
+- `ThreeOddSquares.lean`: integer containment, separation, distinctness, area and parity certificate for a 259 x 261 perfect squared rectangle with exactly three odd sides. The witness was independently checked with exact Python arithmetic. It is an indexed integer certificate, not an implementation of the official OMA statement.
+
+The source candidates contain no `sorry`, `admit`, `axiom` declarations or `native_decide`. Compilation and axiom audits succeeded; see verification/. `#print axioms` statements are included.
+
+## Reproduction
+
+Run in the corresponding directories (without Python's `-O` flag, which disables assertions).
+
+```
+cd python/order14
+python3 -S mo-332294_M08_standalone.py
+```
+
+This regenerates the JSON result. `replay.log` is a fresh run for this package.
+
+```
+cd python/order15
+python3 -S verify_saved_catalogue.py
+```
+
+This is a fresh check of the saved catalogue and all 779 surviving prefixes, with no practical time or node limit. See `verify_saved_catalogue.log`. To regenerate the graph stages rather than reuse saved files, use a separate working copy, with NetworkX available, and remove the saved stage JSON files only in that copy before running:
+
+```
+python3 mo-332294_M09_stages.py 15 8 all
+python3 mo-332294_M09_stages.py 15 9 all
+python3 -S verify_saved_catalogue.py
+```
+
+The original stage and cover scripts are preserved. Their practical budgets can yield incomplete runs; compare the results with the summaries and require every stage to finish. No installation or modification of the qualified Lean environment is necessary for the standard-library Python replays.
+
+`SHA256SUMS` records the contents of this repository at initial publication. No official Left to Solve proof, token, lease, or private credentials are included.
+
+## References and attribution
+
+- Brooks, Smith, Stone, Tutte, *The dissection of rectangles into squares*, Duke Mathematical Journal 7 (1940), 312–340.
+- Sadeghi-Bigham et al., *Tiling Rectangles and the Plane Using Squares of Integral Sides*, Mathematics 12 (2024), 1027, https://doi.org/10.3390/math12071027. The explicit three-odd-square certificate concerns the paper's Lemma 6, as discussed in Left to Solve note #1603487; the source statement and hypotheses should be checked when describing the correction publicly.
+- Brinkmann and McKay, *Fast generation of planar graphs*, MATCH 58 (2007), 323–357.
+- OEIS A219766, https://oeis.org/A219766 (comparison with historical simple perfect squared-rectangle counts; comparison does not alone establish completeness).
+
+
+## Left to Solve contributions
+
+- Note #1603487: three-odd-square counterexample.
+- Note #1617153: bounded-order exclusion through order 14.
+
+The original existential problem remains open.

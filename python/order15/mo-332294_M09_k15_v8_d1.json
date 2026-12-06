@@ -1,0 +1,1 @@
+{"k":15,"v":8,"i":1,"degrees":[3,3,3,3,3,4,6,7],"counts":{"unlabelled":3,"admissible":2,"rooted_label_choices":32,"accepted_root_choices":4,"minor_reject":1,"degree_sorted_labelled":100},"candidates":[[511,641,[6,22,24,46,65,68,70,76,82,88,90,158,223,288,353]]],"seconds":0.009}
