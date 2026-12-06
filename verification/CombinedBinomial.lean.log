@@ -1,0 +1,167 @@
+'Mo332294.Grid.cells_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.cells_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.exact_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.unique_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.row_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.row_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.row_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.same_row_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.boundary_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.restricted_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.row_subfamily_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.local_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.leftRoot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.leftRoot_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.leftRoot_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.span_root_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.component_no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.component_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.component_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.component_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.component_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.span_subset_component_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.lower_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.upper_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.endpoint_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.endpoint_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.endpoint_no_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.endpoint_no_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.bottom_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.top_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.bottom_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.top_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.range_root_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.lower_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.upper_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.pole_loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.incoming_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.outgoing_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.reachable_from_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.reachable_to_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.edge_on_pole_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.network_vertex_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.network_kirchhoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.network_boundary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.network_poles_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.network_vertex_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.integer_network_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.packing_area_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.floor_offset_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.round_real_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.real_packing_to_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.real_network_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.network_card_le_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.no_reverse_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.no_physical_pole_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.directed_reach_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.network_cut_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.grid_cut_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.grid_inflow_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.grid_inflow_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.grid_cut_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.grid_contribution_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Grid.augmented_cut_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Determinant.adjugate_scaled_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Determinant.system_coordinate_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Determinant.primitive_height_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Determinant.edge_drop_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Determinant.primitive_system_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CombinedBinomial.lean:1583:0: warning: automatically included section variable(s) unused in theorem `Mo332294.Dirichlet.gram_energy`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CombinedBinomial.lean:1645:0: warning: automatically included section variable(s) unused in theorem `Mo332294.Dirichlet.incidence_drop`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CombinedBinomial.lean:1660:0: warning: automatically included section variable(s) unused in theorem `Mo332294.Dirichlet.reach_constant`:
+  [Fintype I]
+  [Fintype E]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype E] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CombinedBinomial.lean:1753:0: warning: automatically included section variable(s) unused in theorem `Mo332294.Dirichlet.transpose_flux`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Mo332294.Dirichlet.gram_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.gram_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.incidence_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.reach_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.incidence_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.rational_dirichlet_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.integer_dirichlet_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.drop_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.dirichlet_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.transpose_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.Dirichlet.dirichlet_system_from_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.encode_interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.encoded_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.encode_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.encoded_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.encoded_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.encoded_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.geometric_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.geometric_primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.NetworkDeterminant.real_primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CombinedBinomial.lean:2071:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'Mo332294.IncidenceMinors.rowCondition_submatrix' depends on axioms: [Quot.sound]
+'Mo332294.IncidenceMinors.square_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.IncidenceMinors.minor_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.IncidenceMinors.reduced_rowCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.IncidenceMinors.reduced_minor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.IncidenceMinors.gram_bound_from_minor_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CombinedBinomial.lean:2206:0: warning: automatically included section variable(s) unused in theorem `Mo332294.CauchyBinet.row_expansion`:
+  [LinearOrder E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CombinedBinomial.lean:2214:83: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CombinedBinomial.lean:2224:0: warning: automatically included section variable(s) unused in theorem `Mo332294.CauchyBinet.noninjective_term_zero`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CombinedBinomial.lean:2241:0: warning: automatically included section variable(s) unused in theorem `Mo332294.CauchyBinet.injective_image_card`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CombinedBinomial.lean:2314:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Mo332294.CauchyBinet.row_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.CauchyBinet.noninjective_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.CauchyBinet.injective_image_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.CauchyBinet.fiber_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.CauchyBinet.cauchy_binet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.CauchyBinet.gram_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CombinedBinomial.lean:2491:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Mo332294.BinomialBound.gram_fin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.BinomialBound.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.BinomialBound.geometric_gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.BinomialBound.geometric_binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.BinomialBound.real_central_binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.BinomialBound.large_prime_inventory_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mo332294.BinomialBound.prefix_central_binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

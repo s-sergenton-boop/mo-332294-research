@@ -140,3 +140,53 @@ using the documented Lean/Mathlib environment.
 The rectangular Cauchy-Binet formula, the geometric segment
 count, planarity and complete catalogue certification remain
 outstanding. The original existential problem remains open.
+
+## Fifth formalization campaign (2026-12-06)
+
+136 audited theorem declarations have now passed Lean
+verification with standard axioms only.
+
+The main additions are:
+
+- Total unimodularity of reduced incidence matrices.
+- The rectangular Cauchy-Binet formula over commutative rings.
+- The geometric binomial determinant bound.
+- The unconditional central-binomial prefix bound.
+
+Main theorem:
+Mo332294.BinomialBound.prefix_central_binomial_bound
+
+Let n >= 2. If a finite family of inventories has union
+{1,...,n}, every inventory tiles a rectangle and contains
+between 2 and K distinct square sizes, then
+
+    n <= 2 * choose(K, floor(K/2)).
+
+Pairwise disjointness of inventories is not required.
+
+For a primitive squared rectangle with k tiles and r
+interior electrical vertices, its Dirichlet Laplacian L
+satisfies
+
+    0 < det(L),
+    H divides det(L),
+    H <= det(L) <= choose(k,r).
+
+These results are independent of planarity, computational
+catalogues and Python enumeration.
+
+The 107 declarations in the seven assembled source files
+were checked together. The remaining 29 declarations
+were verified in earlier campaigns.
+
+Reproduction:
+    bash assemble-binomial.sh
+
+Then check CombinedBinomial.lean in the documented
+Lean 4.33.1 / Mathlib environment.
+
+The sharper even-order bound, geometric segment count,
+planarity and full catalogue certification remain open
+formalization objectives.
+
+The original existential problem mo-332294 remains open.
