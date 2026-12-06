@@ -106,3 +106,37 @@ have passed local Lean verification with standard axioms only.
 Real-to-integer discretization, planarity, the determinant bound
 and full certification of the computational catalogue remain
 separate formalization objectives.
+
+## Fourth formalization campaign (2026-12-06)
+
+117 audited theorem declarations have now passed Lean verification.
+
+The main additions are:
+
+- Real-to-integer discretization by flooring all coordinates.
+- Direct construction of electrical networks from real tilings.
+- The augmented three-edge cut bound under the stated
+  no-spanning-square assumption.
+- Construction and nonsingularity of the Dirichlet Laplacian.
+- Determinant divisibility for primitive squared rectangles.
+
+The theorem real_primitive_bound establishes that a primitive
+real-coordinate squared rectangle admits an integer realization
+whose height H divides the absolute determinant of its explicitly
+constructed Dirichlet Laplacian. Every square size is bounded
+by that determinant.
+
+No planarity, nonsingularity or matrix-equation premise is
+required in the final geometric determinant bound.
+
+The 88 declarations in the four network-related files were
+checked together in an assembled Lean source. The remaining
+29 declarations were checked in earlier campaigns.
+
+To reproduce the combined verification, run
+bash assemble-network.sh and check CombinedNetwork.lean
+using the documented Lean/Mathlib environment.
+
+The rectangular Cauchy-Binet formula, the geometric segment
+count, planarity and complete catalogue certification remain
+outstanding. The original existential problem remains open.

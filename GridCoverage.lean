@@ -992,3 +992,479 @@ theorem integer_network_summary {S : Finset ℕ} {W H : ℕ} {x y : ℕ → ℕ}
 #print axioms network_vertex_reach
 #print axioms integer_network_summary
 end Mo332294.Grid
+
+namespace Mo332294.Grid
+open scoped BigOperators
+
+/-- The area inequality for an integer packing; no coverage hypothesis. -/
+theorem packing_area_le {S : Finset ℕ} {W H : ℕ} {x y : ℕ → ℕ}
+    (hfit : ∀ i ∈ S, x i+i ≤ W ∧ y i+i ≤ H)
+    (hsep : separated S x y) : (∑ i ∈ S, i^2) ≤ W*H := by
+  have hsub : S.biUnion (cells x y) ⊆ board W H := by
+    intro p hp
+    obtain ⟨i,hi,hpi⟩ := Finset.mem_biUnion.mp hp
+    have hf := hfit i hi
+    change p ∈ (Finset.Ico (x i) (x i+i)).product (Finset.Ico (y i) (y i+i)) at hpi
+    have hx := Finset.mem_Ico.mp (Finset.mem_product.mp hpi).1
+    have hy := Finset.mem_Ico.mp (Finset.mem_product.mp hpi).2
+    rcases hx with ⟨hxl,hxr⟩
+    rcases hy with ⟨hyl,hyr⟩
+    rcases hf with ⟨hfx,hfy⟩
+    change p ∈ (Finset.range W).product (Finset.range H)
+    exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by omega),
+      Finset.mem_range.mpr (by omega)⟩
+  have hc := Finset.card_le_card hsub
+  rw [Finset.card_biUnion (cells_disjoint hsep)] at hc
+  have hbcard : (board W H).card = W*H := by
+    simp [board, Finset.card_product]
+  rw [hbcard] at hc
+  simpa only [cells_card] using hc
+
+/-- Rounding down preserves inequalities with integer offsets. -/
+theorem floor_offset_le {a b : ℝ} {k : ℕ}
+    (ha : 0 ≤ a) (h : a + (k : ℝ) ≤ b) :
+    Nat.floor a + k ≤ Nat.floor b := by
+  have hf := Nat.floor_mono h
+  rw [Nat.floor_add_natCast ha k] at hf
+  exact hf
+
+/-- A real packing of integral squares with area equality admits an integer
+packing of exactly the same inventory, with the original outer dimensions.
+No claim that the original square coordinates were integral is needed. -/
+theorem round_real_witness {S : Finset ℕ} {a b : ℝ} {x y : ℕ → ℝ}
+    (ha : 0 < a) (hb : 0 < b)
+    (hfit : ∀ i ∈ S, 0 ≤ x i ∧ x i + (i : ℝ) ≤ a ∧
+      0 ≤ y i ∧ y i + (i : ℝ) ≤ b)
+    (hsep : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      x i + (i : ℝ) ≤ x j ∨ x j + (j : ℝ) ≤ x i ∨
+      y i + (i : ℝ) ≤ y j ∨ y j + (j : ℝ) ≤ y i)
+    (harea : (∑ i ∈ S, (i : ℝ)^2) = a*b) :
+    (Nat.floor a : ℝ) = a ∧ (Nat.floor b : ℝ) = b ∧
+    0 < Nat.floor a ∧ 0 < Nat.floor b ∧
+    (∀ i ∈ S, Nat.floor (x i)+i ≤ Nat.floor a ∧
+      Nat.floor (y i)+i ≤ Nat.floor b) ∧
+    separated S (fun i => Nat.floor (x i)) (fun i => Nat.floor (y i)) ∧
+    (∑ i ∈ S, i^2) = Nat.floor a * Nat.floor b := by
+  have hf : ∀ i ∈ S, Nat.floor (x i)+i ≤ Nat.floor a ∧
+      Nat.floor (y i)+i ≤ Nat.floor b := by
+    intro i hi
+    obtain ⟨hx,hxa,hy,hyb⟩ := hfit i hi
+    exact ⟨floor_offset_le hx hxa, floor_offset_le hy hyb⟩
+  have hs : separated S (fun i => Nat.floor (x i)) (fun i => Nat.floor (y i)) := by
+    intro i hi j hj hij
+    rcases hsep i hi j hj hij with h | h | h | h
+    · exact Or.inl (floor_offset_le (hfit i hi).1 h)
+    · exact Or.inr (Or.inl (floor_offset_le (hfit j hj).1 h))
+    · exact Or.inr (Or.inr (Or.inl (floor_offset_le (hfit i hi).2.2.1 h)))
+    · exact Or.inr (Or.inr (Or.inr (floor_offset_le (hfit j hj).2.2.1 h)))
+  have hn := packing_area_le (x := fun i => Nat.floor (x i))
+    (y := fun i => Nat.floor (y i)) hf hs
+  have hc : ((∑ i ∈ S, i^2 : ℕ) : ℝ) = a*b := by
+    push_cast
+    exact harea
+  have hg : a*b ≤ (Nat.floor a : ℝ)*(Nat.floor b : ℝ) := by
+    have ht : ((∑ i ∈ S, i^2 : ℕ) : ℝ) ≤
+        ((Nat.floor a * Nat.floor b : ℕ) : ℝ) := by exact_mod_cast hn
+    rw [hc] at ht
+    simpa only [Nat.cast_mul] using ht
+  have hfa : (Nat.floor a : ℝ) ≤ a := Nat.floor_le ha.le
+  have hfb : (Nat.floor b : ℝ) ≤ b := Nat.floor_le hb.le
+  have hm : (Nat.floor a : ℝ)*(Nat.floor b : ℝ) ≤ a*b :=
+    mul_le_mul hfa hfb (by positivity) ha.le
+  have he := le_antisymm hm hg
+  have hea : (Nat.floor a : ℝ) = a := by
+    by_contra hne
+    have hlt : (Nat.floor a : ℝ) < a := lt_of_le_of_ne hfa hne
+    have h1 := mul_le_mul_of_nonneg_left hfb (show 0 ≤ (Nat.floor a : ℝ) by positivity)
+    have h2 := mul_lt_mul_of_pos_right hlt hb
+    exact (not_lt_of_ge hg) (lt_of_le_of_lt h1 h2)
+  have heb : (Nat.floor b : ℝ) = b := by
+    by_contra hne
+    have hlt : (Nat.floor b : ℝ) < b := lt_of_le_of_ne hfb hne
+    have h1 := mul_le_mul_of_nonneg_right hfa (show 0 ≤ (Nat.floor b : ℝ) by positivity)
+    have h2 := mul_lt_mul_of_pos_left hlt ha
+    exact (not_lt_of_ge hg) (lt_of_le_of_lt h1 h2)
+  have hpa : 0 < Nat.floor a := by
+    have hh : 0 < (Nat.floor a : ℝ) := by rw [hea]; exact ha
+    exact_mod_cast hh
+  have hpb : 0 < Nat.floor b := by
+    have hh : 0 < (Nat.floor b : ℝ) := by rw [heb]; exact hb
+    exact_mod_cast hh
+  have har : (∑ i ∈ S, i^2) = Nat.floor a * Nat.floor b := by
+    have hh : ((∑ i ∈ S, i^2 : ℕ) : ℝ) =
+        ((Nat.floor a * Nat.floor b : ℕ) : ℝ) := by
+      rw [hc, Nat.cast_mul, hea, heb]
+    exact_mod_cast hh
+  exact ⟨hea,heb,hpa,hpb,hf,hs,har⟩
+
+/-- Same body as the official Tiles predicate, kept independent of its module. -/
+def RealPacking (S : Finset ℕ) : Prop :=
+  ∃ (a b : ℝ) (x y : ℕ → ℝ), 0 < a ∧ 0 < b ∧
+    (∀ i ∈ S, 0 ≤ x i ∧ x i + (i : ℝ) ≤ a ∧ 0 ≤ y i ∧ y i + (i : ℝ) ≤ b) ∧
+    (∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      (x i + (i : ℝ) ≤ x j ∨ x j + (j : ℝ) ≤ x i ∨
+       y i + (i : ℝ) ≤ y j ∨ y j + (j : ℝ) ≤ y i)) ∧
+    (∑ i ∈ S, ((i : ℝ) ^ 2)) = a*b
+
+/-- For positive inventories, a real tiling yields a positive integer certificate. -/
+theorem real_packing_to_integer {S : Finset ℕ}
+    (hp : ∀ i ∈ S, 0 < i) (h : RealPacking S) :
+    ∃ (W H : ℕ) (x y : ℕ → ℕ), 0 < W ∧ 0 < H ∧
+    (∀ i ∈ S, 0 < i ∧ x i+i ≤ W ∧ y i+i ≤ H) ∧
+    separated S x y ∧ (∑ i ∈ S, i^2) = W*H := by
+  obtain ⟨a,b,x,y,ha,hb,hfit,hsep,harea⟩ := h
+  obtain ⟨_,_,hpa,hpb,hf,hs,har⟩ := round_real_witness ha hb hfit hsep harea
+  exact ⟨Nat.floor a,Nat.floor b,fun i => Nat.floor (x i),fun i => Nat.floor (y i),
+    hpa,hpb,fun i hi => ⟨hp i hi,hf i hi⟩,hs,har⟩
+
+#print axioms packing_area_le
+#print axioms floor_offset_le
+#print axioms round_real_witness
+#print axioms real_packing_to_integer
+end Mo332294.Grid
+
+namespace Mo332294.Grid
+open scoped BigOperators
+
+/-- Composition of the verified real-to-integer and integer-to-network
+reductions. The integer witness and the network retain the same inventory.
+No planarity or determinant claim is made. -/
+theorem real_network_summary {S : Finset ℕ}
+    (hp : ∀ i ∈ S, 0 < i) (h : RealPacking S) :
+    ∃ (W H : ℕ) (x y : ℕ → ℕ), 0 < W ∧ 0 < H ∧
+      (∀ i ∈ S, x i+i ≤ W ∧ y i+i ≤ H) ∧
+      separated S x y ∧ (∑ i ∈ S, i^2) = W*H ∧
+      (
+        let V := networkVertices S x y
+        (0,0) ∈ V ∧ (H,0) ∈ V ∧
+        (∀ i ∈ S, lowerVertex S x y i ∈ V ∧ upperVertex S x y i ∈ V ∧
+          ((upperVertex S x y i).1 : ℚ) - ((lowerVertex S x y i).1 : ℚ) = (i : ℚ) ∧
+          lowerVertex S x y i ≠ upperVertex S x y i) ∧
+        (∀ i ∈ S, ∀ j ∈ S, lowerVertex S x y i = lowerVertex S x y j →
+          upperVertex S x y i = upperVertex S x y j → i = j) ∧
+        (∀ v ∈ V, v.1 ≤ H ∧ (v.1 = 0 → v = (0,0)) ∧ (v.1 = H → v = (H,0)) ∧
+          DirectedReach S x y (0,0) v ∧ DirectedReach S x y v (H,0)) ∧
+        (∀ v ∈ V, 0 < v.1 → v.1 < H →
+          (∑ i ∈ S.filter (fun i => lowerVertex S x y i = v), i) =
+          ∑ i ∈ S.filter (fun i => upperVertex S x y i = v), i) ∧
+        (∑ i ∈ S.filter (fun i => lowerVertex S x y i = (0,0)), i) = W ∧
+        (∑ i ∈ S.filter (fun i => upperVertex S x y i = (H,0)), i) = W) := by
+  obtain ⟨W,H,x,y,hW,hH,hfit,hsep,harea⟩ := real_packing_to_integer hp h
+  have hf : ∀ i ∈ S, x i+i ≤ W ∧ y i+i ≤ H :=
+    fun i hi => (hfit i hi).2
+  exact ⟨W,H,x,y,hW,hH,hf,hsep,harea,
+    integer_network_summary hW hH hp hf hsep harea⟩
+
+/-- An elementary bound, without planarity or geometric segment counting. -/
+theorem network_card_le_twice (S : Finset ℕ) (x y : ℕ → ℕ) :
+    (networkVertices S x y).card ≤ 2*S.card := by
+  unfold networkVertices
+  calc
+    _ ≤ (S.image (lowerVertex S x y)).card +
+        (S.image (upperVertex S x y)).card := Finset.card_union_le _ _
+    _ ≤ S.card + S.card := Nat.add_le_add Finset.card_image_le Finset.card_image_le
+    _ = 2*S.card := by omega
+
+/-- The physical network has no oppositely oriented parallel edges. -/
+theorem no_reverse_parallel {S : Finset ℕ} {x y : ℕ → ℕ}
+    (hp : ∀ i ∈ S, 0 < i) {i j : ℕ} (hi : i ∈ S) (hj : j ∈ S)
+    (h1 : lowerVertex S x y i = upperVertex S x y j)
+    (h2 : upperVertex S x y i = lowerVertex S x y j) : False := by
+  have h1' := congrArg Prod.fst h1
+  have h2' := congrArg Prod.fst h2
+  change y i = y j+j at h1'
+  change y i+i = y j at h2'
+  have hi' := hp i hi
+  have hj' := hp j hj
+  omega
+
+/-- If all square sides are strictly below the height, a new pole edge
+is not parallel to any physical edge. -/
+theorem no_physical_pole_edge {S : Finset ℕ} {H : ℕ} {x y : ℕ → ℕ}
+    (hs : ∀ i ∈ S, i < H) {i : ℕ} (hi : i ∈ S)
+    (hl : lowerVertex S x y i = (0,0))
+    (hu : upperVertex S x y i = (H,0)) : False := by
+  have h1 := congrArg Prod.fst hl
+  have h2 := congrArg Prod.fst hu
+  change y i = 0 at h1
+  change y i+i = H at h2
+  have h3 := hs i hi
+  omega
+
+/-- Every directed walk from inside to outside a set crosses its boundary. -/
+theorem directed_reach_crossing {S : Finset ℕ} {x y : ℕ → ℕ}
+    (P : (ℕ × ℕ) → Prop) {u v : ℕ × ℕ}
+    (hr : DirectedReach S x y u v) : P u → ¬ P v →
+    ∃ i ∈ S, P (lowerVertex S x y i) ∧ ¬ P (upperVertex S x y i) := by
+  classical
+  induction hr with
+  | refl a =>
+    intro ha hn
+    exact (hn ha).elim
+  | edge i hi =>
+    intro hl hu
+    exact ⟨i,hi,hl,hu⟩
+  | @trans a b c hab hbc ihab ihbc =>
+    intro ha hc
+    by_cases hb : P b
+    · exact ihbc hb hc
+    · exact ihab ha hb
+
+/-- Any nontrivial vertex cut has a physical crossing edge. -/
+theorem network_cut_nonempty {S : Finset ℕ} {W H : ℕ} {x y : ℕ → ℕ}
+    (hp : ∀ i ∈ S, 0 < i)
+    (hf : ∀ i ∈ S, x i+i ≤ W ∧ y i+i ≤ H)
+    (hs : separated S x y) (ha : (∑ i ∈ S, i^2) = W*H)
+    (A : Finset (ℕ × ℕ))
+    {u v : ℕ × ℕ} (hu : u ∈ networkVertices S x y)
+    (hv : v ∈ networkVertices S x y) (huA : u ∈ A) (hvA : v ∉ A) :
+    ∃ i ∈ S,
+      (lowerVertex S x y i ∈ A ∧ upperVertex S x y i ∉ A) ∨
+      (lowerVertex S x y i ∉ A ∧ upperVertex S x y i ∈ A) := by
+  by_cases hb : (0,0) ∈ A
+  · obtain ⟨i,hi,hl,hh⟩ := directed_reach_crossing (fun a => a ∈ A)
+      (network_vertex_reach hp hf hs ha hv).1 hb hvA
+    exact ⟨i,hi,Or.inl ⟨hl,hh⟩⟩
+  · obtain ⟨i,hi,hl,hh⟩ := directed_reach_crossing (fun a => a ∉ A)
+      (network_vertex_reach hp hf hs ha hu).1 hb (by intro hn; exact hn huA)
+    exact ⟨i,hi,Or.inr ⟨hl,Classical.not_not.mp hh⟩⟩
+
+#print axioms real_network_summary
+#print axioms network_card_le_twice
+#print axioms no_reverse_parallel
+#print axioms no_physical_pole_edge
+#print axioms directed_reach_crossing
+#print axioms network_cut_nonempty
+end Mo332294.Grid
+
+namespace Mo332294.Grid
+open scoped BigOperators
+
+/-- Signed flow into a grid-network vertex. -/
+def gridInflow (S : Finset ℕ) (x y : ℕ → ℕ) (v : ℕ × ℕ) : ℚ :=
+  ∑ i ∈ S, ((if upperVertex S x y i = v then (i : ℚ) else 0) -
+    (if lowerVertex S x y i = v then (i : ℚ) else 0))
+
+def gridCut (S : Finset ℕ) (x y : ℕ → ℕ) (A : Finset (ℕ × ℕ)) : Finset ℕ :=
+  S.filter (fun i => (upperVertex S x y i ∈ A ∧ lowerVertex S x y i ∉ A) ∨
+    (lowerVertex S x y i ∈ A ∧ upperVertex S x y i ∉ A))
+
+def gridContribution (S : Finset ℕ) (x y : ℕ → ℕ) (A : Finset (ℕ × ℕ)) (i : ℕ) : ℚ :=
+  (if upperVertex S x y i ∈ A then (i : ℚ) else 0) -
+  (if lowerVertex S x y i ∈ A then (i : ℚ) else 0)
+
+private theorem grid_sum_indicator (A : Finset (ℕ × ℕ)) (v : ℕ × ℕ) (c : ℚ) :
+    (∑ a ∈ A, if v = a then c else 0) = if v ∈ A then c else 0 := by
+  by_cases hv : v ∈ A
+  · rw [if_pos hv, Finset.sum_eq_single v]
+    · simp
+    · intro a _ hne
+      simp [Ne.symm hne]
+    · intro h
+      exact (h hv).elim
+  · rw [if_neg hv]
+    apply Finset.sum_eq_zero
+    intro a ha
+    have hne : v ≠ a := by
+      intro h
+      exact hv (h.symm ▸ ha)
+    simp [hne]
+
+/-- The cut identity specialized directly to the finite inventory. -/
+theorem grid_cut_identity (S : Finset ℕ) (x y : ℕ → ℕ) (A : Finset (ℕ × ℕ)) :
+    (∑ v ∈ A, gridInflow S x y v) = ∑ i ∈ gridCut S x y A, gridContribution S x y A i := by
+  calc
+    _ = ∑ i ∈ S, gridContribution S x y A i := by
+      unfold gridInflow gridContribution
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Finset.sum_sub_distrib, grid_sum_indicator, grid_sum_indicator]
+    _ = _ := by
+      symm
+      apply Finset.sum_subset (Finset.filter_subset _ _)
+      intro i hi hn
+      have hc : ¬ ((upperVertex S x y i ∈ A ∧ lowerVertex S x y i ∉ A) ∨
+          (lowerVertex S x y i ∈ A ∧ upperVertex S x y i ∉ A)) := by
+        intro h
+        exact hn (Finset.mem_filter.mpr ⟨hi,h⟩)
+      by_cases hu : upperVertex S x y i ∈ A <;>
+        by_cases hl : lowerVertex S x y i ∈ A <;> simp_all [gridContribution]
+
+theorem grid_inflow_filter (S : Finset ℕ) (x y : ℕ → ℕ) (v : ℕ × ℕ) :
+    gridInflow S x y v =
+      (∑ i ∈ S.filter (fun i => upperVertex S x y i = v), (i : ℚ)) -
+      ∑ i ∈ S.filter (fun i => lowerVertex S x y i = v), (i : ℚ) := by
+  simp only [gridInflow, Finset.sum_sub_distrib, Finset.sum_filter]
+
+/-- All net inflow is concentrated at the two poles. -/
+theorem grid_inflow_profile {S : Finset ℕ} {W H : ℕ} {x y : ℕ → ℕ}
+    (hH : 0 < H) (hp : ∀ i ∈ S, 0 < i)
+    (hf : ∀ i ∈ S, x i+i ≤ W ∧ y i+i ≤ H)
+    (hs : separated S x y) (ha : (∑ i ∈ S, i^2) = W*H)
+    {v : ℕ × ℕ} (hv : v ∈ networkVertices S x y) :
+    gridInflow S x y v = (if (H,0) = v then (W : ℚ) else 0) -
+      (if (0,0) = v then (W : ℚ) else 0) := by
+  rw [grid_inflow_filter]
+  have hb := network_boundary_unique hp hf hs ha hv
+  have hbound := network_vertex_bounds hf hv
+  have hloads := pole_loads hp hf hs ha hH
+  by_cases h0 : v.1 = 0
+  · have he := hb.1 h0
+    subst v
+    have hz : (∑ i ∈ S.filter (fun i => upperVertex S x y i = (0,0)), (i : ℚ)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      obtain ⟨hiS,hiV⟩ := Finset.mem_filter.mp hi
+      have hc := congrArg Prod.fst hiV
+      change y i+i = 0 at hc
+      have hip := hp i hiS
+      omega
+    have hl : (∑ i ∈ S.filter (fun i => lowerVertex S x y i = (0,0)), (i : ℚ)) = (W : ℚ) := by
+      simpa only [Nat.cast_sum] using congrArg (fun n : ℕ => (n : ℚ)) hloads.1
+    have hn : (H,0) ≠ (0,0) := by
+      intro he
+      have hh := congrArg Prod.fst he
+      change H = 0 at hh
+      omega
+    rw [hz,hl,if_neg hn,if_pos rfl]
+  · by_cases ht : v.1 = H
+    · have he := hb.2 ht
+      subst v
+      have hz : (∑ i ∈ S.filter (fun i => lowerVertex S x y i = (H,0)), (i : ℚ)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro i hi
+        obtain ⟨hiS,hiV⟩ := Finset.mem_filter.mp hi
+        have hc := congrArg Prod.fst hiV
+        change y i = H at hc
+        have hip := hp i hiS
+        have hfit := (hf i hiS).2
+        omega
+      have hl : (∑ i ∈ S.filter (fun i => upperVertex S x y i = (H,0)), (i : ℚ)) = (W : ℚ) := by
+        simpa only [Nat.cast_sum] using congrArg (fun n : ℕ => (n : ℚ)) hloads.2
+      have hn : (0,0) ≠ (H,0) := by
+        intro he
+        have hh := congrArg Prod.fst he
+        change 0 = H at hh
+        omega
+      rw [hz,hl,if_neg hn,if_pos rfl]
+    · have hpos : 0 < v.1 := by omega
+      have hlt : v.1 < H := by omega
+      have hc := network_kirchhoff hp hf hs ha hv hpos hlt
+      have hq : (∑ i ∈ S.filter (fun i => lowerVertex S x y i = v), (i : ℚ)) =
+          ∑ i ∈ S.filter (fun i => upperVertex S x y i = v), (i : ℚ) := by
+        simpa only [Nat.cast_sum] using congrArg (fun n : ℕ => (n : ℚ)) hc
+      have hn0 : (0,0) ≠ v := by
+        intro he
+        have hh := congrArg Prod.fst he
+        change 0 = v.1 at hh
+        omega
+      have hnH : (H,0) ≠ v := by
+        intro he
+        have hh := congrArg Prod.fst he
+        change H = v.1 at hh
+        omega
+      simp [hn0,hnH,hq]
+
+/-- Net current of a cut is determined solely by pole membership. -/
+theorem grid_cut_flux {S : Finset ℕ} {W H : ℕ} {x y : ℕ → ℕ}
+    (hH : 0 < H) (hp : ∀ i ∈ S, 0 < i)
+    (hf : ∀ i ∈ S, x i+i ≤ W ∧ y i+i ≤ H)
+    (hs : separated S x y) (ha : (∑ i ∈ S, i^2) = W*H)
+    (A : Finset (ℕ × ℕ)) (hA : A ⊆ networkVertices S x y) :
+    (∑ i ∈ gridCut S x y A, gridContribution S x y A i) =
+      (if (H,0) ∈ A then (W : ℚ) else 0) - (if (0,0) ∈ A then (W : ℚ) else 0) := by
+  rw [← grid_cut_identity]
+  calc
+    _ = ∑ v ∈ A, ((if (H,0) = v then (W : ℚ) else 0) -
+        (if (0,0) = v then (W : ℚ) else 0)) := by
+      apply Finset.sum_congr rfl
+      intro v hv
+      exact grid_inflow_profile hH hp hf hs ha (hA hv)
+    _ = _ := by rw [Finset.sum_sub_distrib, grid_sum_indicator, grid_sum_indicator]
+
+theorem grid_contribution_abs {S : Finset ℕ} {x y : ℕ → ℕ}
+    {A : Finset (ℕ × ℕ)} {i : ℕ} (hi : i ∈ gridCut S x y A) :
+    |gridContribution S x y A i| = (i : ℚ) := by
+  obtain ⟨_,hc⟩ := Finset.mem_filter.mp hi
+  have hn : (0 : ℚ) ≤ (i : ℚ) := by positivity
+  rcases hc with ⟨hu,hl⟩ | ⟨hl,hu⟩
+  · simp [gridContribution,hu,hl,abs_of_nonneg hn]
+  · simp [gridContribution,hu,hl,abs_of_nonneg hn]
+
+/-- Cut-cardinality formulation of 3-edge-connectivity of the augmented
+network. The added pole edge contributes 1 exactly when it crosses A.
+This does not assert planarity. Both sides of the cut must contain a vertex. -/
+theorem augmented_cut_card {S : Finset ℕ} {W H : ℕ} {x y : ℕ → ℕ}
+    (hW : 0 < W) (hH : 0 < H) (hp : ∀ i ∈ S, 0 < i)
+    (hf : ∀ i ∈ S, x i+i ≤ W ∧ y i+i ≤ H)
+    (hs : separated S x y) (ha : (∑ i ∈ S, i^2) = W*H)
+    (hnospan : ∀ i ∈ S, i < W)
+    (A : Finset (ℕ × ℕ)) (hA : A ⊆ networkVertices S x y)
+    {u v : ℕ × ℕ} (hu : u ∈ networkVertices S x y)
+    (hv : v ∈ networkVertices S x y) (huA : u ∈ A) (hvA : v ∉ A) :
+    3 ≤ (gridCut S x y A).card +
+      (if ((H,0) ∈ A ∧ (0,0) ∉ A) ∨ ((0,0) ∈ A ∧ (H,0) ∉ A) then 1 else 0) := by
+  classical
+  obtain ⟨i,hi,hcross⟩ := network_cut_nonempty hp hf hs ha A hu hv huA hvA
+  have hiC : i ∈ gridCut S x y A := by
+    apply Finset.mem_filter.mpr
+    exact ⟨hi,hcross.elim Or.inr (fun h => Or.inl ⟨h.2,h.1⟩)⟩
+  have hcard : 0 < (gridCut S x y A).card := Finset.card_pos.mpr ⟨i,hiC⟩
+  have hflux := grid_cut_flux hH hp hf hs ha A hA
+  have zero_bound (hz : (∑ j ∈ gridCut S x y A, gridContribution S x y A j) = 0) :
+      3 ≤ (gridCut S x y A).card := by
+    by_contra hn
+    have hc : (gridCut S x y A).card = 1 ∨ (gridCut S x y A).card = 2 := by omega
+    rcases hc with h1 | h2
+    · obtain ⟨j,hj⟩ := Finset.card_eq_one.mp h1
+      have hjC : j ∈ gridCut S x y A := by rw [hj]; simp
+      have hjS := (Finset.mem_filter.mp hjC).1
+      have hjp := hp j hjS
+      have hq := grid_contribution_abs hjC
+      rw [hj,Finset.sum_singleton] at hz
+      rw [hz,abs_zero] at hq
+      exact (ne_of_gt hjp) (by exact_mod_cast hq.symm)
+    · obtain ⟨j,k,hjk,hc⟩ := Finset.card_eq_two.mp h2
+      have hjC : j ∈ gridCut S x y A := by rw [hc]; simp
+      have hkC : k ∈ gridCut S x y A := by rw [hc]; simp
+      have hjq := grid_contribution_abs hjC
+      have hkq := grid_contribution_abs hkC
+      rw [hc,Finset.sum_insert (by simpa using hjk),Finset.sum_singleton] at hz
+      have he : gridContribution S x y A j = -gridContribution S x y A k := by linarith
+      rw [he,abs_neg,hkq] at hjq
+      exact hjk (by exact_mod_cast hjq.symm)
+  have nonzero_bound (hz : |∑ j ∈ gridCut S x y A, gridContribution S x y A j| = (W : ℚ)) :
+      2 ≤ (gridCut S x y A).card := by
+    by_contra hn
+    have hc : (gridCut S x y A).card = 1 := by omega
+    obtain ⟨j,hj⟩ := Finset.card_eq_one.mp hc
+    have hjC : j ∈ gridCut S x y A := by rw [hj]; simp
+    have hjS := (Finset.mem_filter.mp hjC).1
+    have hq := grid_contribution_abs hjC
+    rw [hj,Finset.sum_singleton,hq] at hz
+    exact (ne_of_lt (hnospan j hjS)) (by exact_mod_cast hz)
+  have hWq : (0 : ℚ) ≤ W := by positivity
+  by_cases ht : (H,0) ∈ A <;> by_cases hb : (0,0) ∈ A
+  · simp [ht,hb] at hflux ⊢
+    exact zero_bound hflux
+  · simp [ht,hb] at hflux ⊢
+    have hz : |∑ j ∈ gridCut S x y A, gridContribution S x y A j| = (W : ℚ) := by
+      rw [hflux,abs_of_nonneg hWq]
+    have h2 := nonzero_bound hz
+    omega
+  · simp [ht,hb] at hflux ⊢
+    have hz : |∑ j ∈ gridCut S x y A, gridContribution S x y A j| = (W : ℚ) := by
+      rw [hflux,abs_neg,abs_of_nonneg hWq]
+    have h2 := nonzero_bound hz
+    omega
+  · simp [ht,hb] at hflux ⊢
+    exact zero_bound hflux
+
+#print axioms grid_cut_identity
+#print axioms grid_inflow_filter
+#print axioms grid_inflow_profile
+#print axioms grid_cut_flux
+#print axioms grid_contribution_abs
+#print axioms augmented_cut_card
+end Mo332294.Grid
